@@ -50,3 +50,10 @@ Las cifras son anteriores a limpieza. `inventario_fuentes.json` conserva hashes 
 ## Pendiente antes de la implementación
 
 Verificar volumen real de mediciones; distribución de retrasos; coherencia de los incrementos; conflictos entre relojes; suficiente cobertura por usuario y día; unidades y base común de las columnas nutricionales; comportamiento de duraciones ISO 8601. Un fallo en estos controles debe quedar documentado y no resolverse inventando valores.
+
+
+## Ejecución de E2
+
+Descomprimir `mediciones.zip` dentro de `datos/local/wearable/` de modo que la ruta efectiva sea `datos/local/wearable/mediciones/2007-12-16/05.jsonl.gz`. Conservar los archivos gzip individuales comprimidos. Alternativamente, usar directamente la carpeta original `datos_proyecto_INF3862` indicando su ruta en `RUTA_DATOS` del notebook. Se requieren recetas, dispositivos, sesiones, comidas y mediciones. Las reseñas quedan fuera del caso de uso.
+
+La ejecución publicada usa 1.449 archivos en 61 carpetas de recepción. Se incluyen todos los lotes disponibles, después se filtra por los relojes de 50 usuarios. El notebook registra los hashes y tamaños de sus entradas, los identificadores seleccionados, el período, el corte de recepción y los conteos en `evidencia/manifiesto.json` dentro de cada versión. Las fechas del programa se expresan según la zona horaria histórica del usuario. La medición del volumen total cuenta líneas físicas JSONL. Los Parquet de usuario-día y comida se guardan por mes local y las mediciones limpias por mes UTC.
