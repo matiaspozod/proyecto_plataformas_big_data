@@ -1,0 +1,16 @@
+regla,universo,afectados,efecto
+sr · repeticiones exactas,4840,48,una copia por fila
+sr · filas únicas con clave conflictiva/nula,4792,0,excluir hasta revisión
+cr · repeticiones exactas,22106,0,una copia por fila
+cr · filas únicas con clave conflictiva/nula,22106,0,excluir hasta revisión
+Sesiones de la muestra fuera de vínculo o con intervalo inválido,826,0,excluir sesión
+"Distancia ausente en fuerza (fuente, filas únicas)",4792,784,conservar NULL estructural
+Comidas muestra con porciones o fecha inválidas,3874,0,excluir comida
+Comidas muestra sin receta en catálogo,3874,6,clave 0 y atributos nulos
+Comidas enlazadas con kcal cero,3868,21,"retener tiempo, omitir ambas densidades"
+"Mediciones muestra con tiempo, vínculo o pasos inválidos",2392499,0,excluir del total de pasos
+Copias extra en claves sin conflicto,2392499,54730,conservar primera recepción
+Filas con valores incompatibles para reloj y tiempo,2392499,0,apartar clave completa
+Mediciones originales con FC ausente (muestra),2392499,55595,conservar pasos válidos
+Mediciones válidas con atraso superior a 2 h,2392499,921791,asignar al día local de medición
+Filas únicas con varios relojes en el mismo bloque,2337769,0,excluir bloque ambiguo
