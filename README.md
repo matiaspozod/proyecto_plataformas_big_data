@@ -42,6 +42,19 @@ El catálogo de Food.com también alimentará la tabla operacional de recetas, u
 
 Las mediciones y las comidas se agregarán por separado antes de combinar sus resúmenes diarios. Esto evita multiplicar registros al relacionar varias mediciones con varias comidas del mismo usuario.
 
+## Entrega 2 · Pipeline ejecutado
+
+El [informe E2](entregas/E2/informe_E2_Matias_Pozo.pdf) presenta la ingesta, la calidad, las consultas y el experimento de rendimiento. El [notebook ejecutado](entregas/E2/src/E2_Matias_Pozo.ipynb) procesa las cuatro fuentes originales y los lotes horarios del wearable. Selecciona los 50 primeros usuarios por identificador y clasifica su actividad por pasos según la E1. Las [tablas de evidencia](entregas/E2/anexos/) conservan los resultados de esta ejecución.
+
+**Ejecución local.** Instalar uv, descomprimir los datos de Canvas según [datos/README.md](datos/README.md) y ejecutar desde la raíz del repositorio:
+
+```sh
+uv sync --frozen
+uv run jupyter lab
+```
+
+Abrir el notebook y ejecutar todas las celdas en orden. Para otra ubicación, indicar en la primera celda la ruta a la carpeta que contiene `foodcom/` y `wearable/`. En Colab se puede abrir el mismo notebook y seguir la instrucción inicial para instalar DuckDB y montar los datos. El notebook solo requiere los originales de Canvas. Cada corrida genera sus propias tablas en `datos/procesados/E2/versiones/` y publica la versión completa mediante `ACTUAL`.
+
 ## Entregas
 
 | Entrega | Fecha | Contenido |
@@ -69,7 +82,7 @@ Los datos se obtienen desde Canvas. Las instrucciones de ubicación y selección
 
 Se inspeccionaron los archivos de recetas, dispositivos, comidas y sesiones. Se identificaron 48 sesiones repetidas y 48 comidas cuyo identificador de receta no aparece en el catálogo.
 
-La carpeta de mediciones no estuvo disponible durante la preparación de E1. Su estructura se documentó a partir del diccionario del curso y de una captura de pantalla. Su volumen y calidad reales quedan pendientes de verificación.
+La carpeta de mediciones no estuvo disponible durante la preparación de E1. Su estructura se documentó a partir del diccionario del curso y de una captura de pantalla. E2 incorpora los archivos horarios completos. Su volumen medido y el efecto de las reglas de calidad se presentan en el informe E2.
 
 Las cantidades observadas se distinguen de los supuestos de crecimiento y de los objetivos de rendimiento.
 
@@ -85,8 +98,6 @@ Las cantidades observadas se distinguen de los supuestos de crecimiento y de los
 | [datos/inventario_fuentes.json](datos/inventario_fuentes.json) | Conteos, tamaños y hashes de los archivos inspeccionados. |
 | [decisiones.md](decisiones.md) | Decisiones, alternativas consideradas y motivos. |
 
-## Ejecución y siguientes etapas
+## Continuidad hacia E3
 
-E1 no requiere ejecutar un pipeline. Desde E2 se incorporarán el notebook, `pyproject.toml`, `uv.lock` y las instrucciones para preparar el entorno y reproducir el procesamiento.
-
-Las decisiones iniciales se revisarán al trabajar con las mediciones reales. Los cambios y sus motivos quedarán registrados en `decisiones.md`.
+Los dos hechos y las tres dimensiones de E2 quedan disponibles para construir el dashboard. Los parámetros de cobertura y clasificación, y los cambios entre etapas, se documentan en [decisiones.md](decisiones.md).

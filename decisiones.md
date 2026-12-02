@@ -18,3 +18,15 @@
 | 2026-11-16 | Declarar volumen real de mediciones pendiente y crecimiento como escenario. | Estimar filas reales desde la captura. | La carpeta no estuvo disponible; la captura no demuestra su volumen ni contenido. | E1 / inicial |
 
 Los parámetros iniciales no son resultados empíricos ni recomendaciones de salud. Todo cambio conservará la decisión anterior, su motivo y la entrega en la que se modificó.
+
+
+## Entrega 2
+
+| Fecha | Decisión | Alternativa considerada | Motivo | Etapa y cambio |
+| --- | --- | --- | --- | --- |
+| 2026-12-01 | Ejecutar ELT con DuckDB local, dos hilos y límite de memoria de 2 GB para el motor. | Spark local o clúster. | El escaneo de los archivos y los hechos de 50 usuarios caben en una máquina. | E2 concreta el motor de E1. |
+| 2026-12-01 | Procesar 1.449 lotes de recepción y seleccionar los primeros 50 AuthorId numéricos. | Seleccionar solo días o usuarios con más actividad. | Reproduce la selección definida en E1, preserva historia y permite recuperar registros tardíos. | E2 sustituye el volumen pendiente por mediciones observadas. |
+| 2026-12-01 | Calendario local del 17/12/2007 al 12/02/2008, con vínculo que cubra todo el día. | Incluir ambos extremos parciales del extracto y el día de recambio de dispositivo. | Evita usar días de recepción extremos y expone una política conservadora para el enlace temporal. | E2 concreta el período de E1. |
+| 2026-12-01 | Conservar el 75 % de cobertura, 14 días válidos en los 28 anteriores, cierre de 48 h y tres días por grupo y métrica. | Relajar umbrales para retener más usuarios. | Existen días comparables en ambos grupos para 30 personas. | E2 verifica los umbrales propuestos en E1. |
+| 2026-12-01 | Reconstruir la muestra en un directorio por corrida y publicar un puntero atómico. | Actualizar filas y particiones en el lugar. | Es viable a esta escala y vuelve a calcular días afectados por llegadas tardías. | E2 implementa la publicación por versión de E1. |
+| 2026-12-01 | Medir A2 en archivos equivalentes de enero con CSV y Parquet Zstd. | Inferir una mejora sin medir o extrapolar un tiempo de laboratorio. | Permite comparar tamaño y tiempo bajo un control de equivalencia. | E2 incorpora evidencia de rendimiento. |

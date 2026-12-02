@@ -1,0 +1,6 @@
+[project]
+name = "recetas-actividad-inf3862"
+version = "0.2.0"
+description = "Pipeline local de la entrega 2 de INF3862"
+requires-python = ">=3.11,<3.14"
+dependencies = ["duckdb==1.4.3", "pandas>=2.2,<3", "jupyterlab>=4.3,<5", "nbconvert>=7.16,<8", "tzdata>=2025.1"]
