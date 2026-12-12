@@ -1,0 +1,39 @@
+{
+  "reglas": "E3.2",
+  "corrida": "d4323220230c4fd5be684866fd6b6885",
+  "corte_utc": "2008-02-14 12:59:01+00:00",
+  "historico_hasta": "2008-01-28",
+  "evaluacion_desde": "2008-02-01",
+  "evaluacion_hasta": "2008-02-11",
+  "parametros": {
+    "cobertura": 0.75,
+    "horas_cierre": 48,
+    "ventana_dias": 28,
+    "min_historia": 14,
+    "min_por_grupo": 3,
+    "usuarios": 50,
+    "catalogo": "DatePublished <= ts"
+  },
+  "filas": 2680,
+  "sha256_contenido_8_decimales": "62fddd95171743ee7e7529528267235167aa483660655c5f4927464778da1ad9",
+  "sha256_fuentes": "0b4f6dc7a9632973381df6c9dcc3883c530f02a24861de7776880b671a7e02ca",
+  "sha256_manifiesto_E2": "75305a2b6f6727ea5c9fd81ed2e6e01ab2e96efa41493563fe9ce061b852b4a3",
+  "python": "3.12.16",
+  "duckdb": "1.4.3",
+  "pandas": "2.3.3",
+  "numpy": "2.5.5",
+  "zona_motor": "UTC",
+  "sha256_productos": {
+    "ajuste.parquet": "44975d94d749502097edcbf5b30a5aa16581cb06ac8dae59d1d7ea2917b64424",
+    "catalogo.csv": "66282cefbbff7689f03097e20ba90c3f5573e212347277bb40ab0759e7ad15ad",
+    "control_cierre.csv": "58beb7cb18a665c9da20a6221d4e7d24a76196a02d004471c1d39fda1ce67ffd",
+    "dashboard.html": "235a18367511c7d837960a13866f4532fd0ba15fae2e7104574ffee36db6ea3f",
+    "gold/modelamiento.parquet": "f3f5f519214fe046d823f3065854c8eaced79d3e497344552f22c93826b2e7ee",
+    "indicadores.csv": "18cab39578d5359e517ee7a057d8ef0adde0cabe77f24614f93ae7300528bb7d",
+    "periodos.csv": "5e5e0eb1d5575519bdc7155b06fae7e0a80bbfcc6f31f53421571f306ed61ec9",
+    "personal.parquet": "8ed4877f98dc180bc26dc5221be44100d54afe533feb3407e1e50fe62f4c86c1",
+    "referencia.csv": "5b35f750f89c0e851019d19d25d34bcf4841aa16a22debcb756268ff334acaee",
+    "sensibilidad.csv": "b804efaa4914512e70fc12cf063146591ec52c4ccd0a65518ac89e5a58d56325"
+  },
+  "sha256_lock": "6506939d28a6e04e186d24b900d614b817a28ea08a12e251148a901c606f3fbd"
+}
