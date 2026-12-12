@@ -55,6 +55,30 @@ uv run jupyter lab
 
 Abrir el notebook y ejecutar todas las celdas en orden. Para otra ubicación, indicar en la primera celda la ruta a la carpeta que contiene `foodcom/` y `wearable/`. En Colab se puede abrir el mismo notebook y seguir la instrucción inicial para instalar DuckDB y montar los datos. El notebook solo requiere los originales de Canvas. Cada corrida genera sus propias tablas en `datos/procesados/E2/versiones/` y publica la versión completa mediante `ACTUAL`.
 
+## Entrega 3 · Datos para ML y arquitectura final
+
+El [informe final](entregas/E3/informe_E3_Matias_Pozo.pdf) integra el diseño de E1 y el procesamiento de E2. El [notebook actualizado](entregas/E3/src/E3_Matias_Pozo.ipynb) incorpora a la capa gold una tabla de modelamiento con 2.680 filas, una por usuario y día local cerrado. A partir de esta tabla se construye el [dashboard](entregas/E3/anexos/dashboard.html) con los tres indicadores definidos en E1.
+
+**¿Cómo se comparan los días?** Para cada usuario se comparan los pasos del día con la mediana de los 28 días anteriores. Se exige al menos un 75 % de cobertura del reloj y 14 días válidos de historia. Se consideran las mediciones recibidas hasta 48 horas después del fin del día local y las recetas que ya estaban publicadas al registrar la comida.
+
+**Resultados.** Entre el 1 y el 11 de febrero de 2008, nueve usuarios tuvieron al menos tres días válidos en cada grupo. En conjunto aportaron 37 días de mayor actividad y 34 de menor actividad.
+
+| Indicador | Mayor actividad | Menor actividad | Diferencia media |
+| --- | ---: | ---: | ---: |
+| Proteína (g por 100 kcal) | 4,94 | 3,69 | +1,26 |
+| Fibra (g por 100 kcal) | 0,89 | 0,80 | +0,09 |
+| Tiempo de preparación (minutos) | 18,86 | 14,50 | +4,36 |
+
+La diferencia se calcula primero para cada usuario, restando el promedio de los días de menor actividad al de los días de mayor actividad. Luego se promedian las diferencias individuales y se redondea el resultado. Cada usuario tiene el mismo peso.
+
+**Evaluación temporal.** Se comparó el promedio histórico de cada usuario con su promedio histórico por nivel de actividad. Ambos se calcularon con datos hasta el 28 de enero y se evaluaron en febrero, dejando tres días para el cierre de los registros. La [comparación con la referencia](entregas/E3/anexos/referencia.csv) muestra que separar por actividad redujo el error de preparación en unos cuatro segundos y aumentó el error de las dos densidades nutricionales.
+
+**Arquitectura y operación.** El informe propone una arquitectura en AWS para un piloto de 300 usuarios. Compara alternativas por capa, estima el costo mensual y describe cómo actualizar el dashboard, recuperar cargas fallidas, identificar la versión de los datos y controlar los accesos.
+
+**Ejecución local.** Seguir las instrucciones de instalación de E2 y ejecutar todas las celdas del notebook de E3. Las secciones 1 a 6 reproducen el procesamiento anterior y las secciones 7 a 11 generan la tabla, las comparaciones y el dashboard. El archivo `datos/procesados/E3/ACTUAL` identifica la versión publicada en `datos/procesados/E3/versiones/`.
+
+Para consultar los resultados sin ejecutar el notebook, descargar el [dashboard en formato HTML](entregas/E3/anexos/dashboard.html) desde GitHub y abrirlo en el navegador.
+
 ## Entregas
 
 | Entrega | Fecha | Contenido |
@@ -94,6 +118,10 @@ Las cantidades observadas se distinguen de los supuestos de crecimiento y de los
 | [entregas/E1/informe_E1.md](entregas/E1/informe_E1.md) | Fuente editable del contenido. |
 | [entregas/E1/anexos/consultas.sql](entregas/E1/anexos/consultas.sql) | Consultas y justificaciones operacionales y analíticas. |
 | [entregas/E1/anexos/](entregas/E1/anexos/) | Diagramas del modelo operacional y la arquitectura. |
+| [entregas/E3/informe_E3_Matias_Pozo.pdf](entregas/E3/informe_E3_Matias_Pozo.pdf) | Informe final de E3. |
+| [entregas/E3/src/E3_Matias_Pozo.ipynb](entregas/E3/src/E3_Matias_Pozo.ipynb) | Notebook de E2 ampliado con la tabla de modelamiento, la evaluación temporal y el dashboard. |
+| [entregas/E3/anexos/dashboard.html](entregas/E3/anexos/dashboard.html) | Dashboard con los tres indicadores y un ejemplo personal. |
+| [entregas/E3/anexos/](entregas/E3/anexos/) | Resultados, controles de calidad y manifiesto de la ejecución. |
 | [datos/README.md](datos/README.md) | Obtención, ubicación y selección de los datos. |
 | [datos/inventario_fuentes.json](datos/inventario_fuentes.json) | Conteos, tamaños y hashes de los archivos inspeccionados. |
 | [decisiones.md](decisiones.md) | Decisiones, alternativas consideradas y motivos. |
